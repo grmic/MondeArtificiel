@@ -26,7 +26,7 @@ Unpack the archive, run `Monde.Serveur` (`Monde.Serveur.exe` on Windows), then o
 - **Windows**: SmartScreen may show "Windows protected your PC": click **More info**, then **Run anyway**.
 - **Linux**: `tar -xzf MondeArtificiel-*.tar.gz`, then `./Monde.Serveur` in the folder.
 
-For maintainers: the archives are built by GitHub Actions (`.github/workflows/binaires.yml`) as soon as a release is published, from the version written in `Directory.Build.props` and the client already compiled in `wwwroot`. The same job can be run by hand (Actions > Binaires > Run workflow) to try it without publishing.
+For maintainers: the archives are built by GitHub Actions (`.github/workflows/binaires.yml`) as soon as a release is published, from the version written in `Directory.Build.props` and the client already compiled in `wwwroot`. The release must target a commit that contains this file (the main branch, by default). The same job can be run by hand (Actions > Binaires > Run workflow): given the name of an already published release (for example `v0.45.32`), it adds the archives built from main to it; without a name, it is a trial run that publishes nothing.
 
 ## Prerequisites
 

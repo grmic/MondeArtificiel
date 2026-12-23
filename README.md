@@ -26,7 +26,7 @@ Décompresser l'archive, lancer `Monde.Serveur` (`Monde.Serveur.exe` sous Window
 - **Windows** : SmartScreen peut afficher « Windows a protégé votre ordinateur » : cliquer **Informations complémentaires**, puis **Exécuter quand même**.
 - **Linux** : `tar -xzf MondeArtificiel-*.tar.gz`, puis `./Monde.Serveur` dans le dossier.
 
-Pour les mainteneurs : les archives sont construites par GitHub Actions (`.github/workflows/binaires.yml`) dès qu'une release est publiée, à partir de la version écrite dans `Directory.Build.props` et du client déjà compilé dans `wwwroot`. Le même travail se lance à la main (Actions > Binaires > Run workflow) pour essayer sans publier.
+Pour les mainteneurs : les archives sont construites par GitHub Actions (`.github/workflows/binaires.yml`) dès qu'une release est publiée, à partir de la version écrite dans `Directory.Build.props` et du client déjà compilé dans `wwwroot`. La release doit viser un commit qui contient ce fichier (la branche main, par défaut). Le même travail se lance à la main (Actions > Binaires > Run workflow) : en indiquant le nom d'une release déjà publiée (par exemple `v0.45.32`), il y ajoute les archives construites depuis main ; sans nom, il sert d'essai sans rien publier.
 
 ## Prérequis
 

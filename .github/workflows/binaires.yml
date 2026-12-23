@@ -1,14 +1,22 @@
 # Binaires prêts à lancer pour Mac, Windows et Linux, joints à chaque release GitHub.
 # - Publier une release (onglet Releases > Draft a new release > Publish) : les archives s'ajoutent à la release en quelques minutes.
-# - Lancer à la main (onglet Actions > Binaires > Run workflow) : les archives restent dans l'exécution (Artifacts), pour essayer.
+# - Lancer à la main (onglet Actions > Binaires > Run workflow) : avec le nom d'une release (ex. v0.45.32), les archives construites
+#   depuis main s'y ajoutent (utile pour une release créée sur un commit qui n'avait pas encore ce fichier) ; sans nom, elles restent
+#   dans l'exécution (Artifacts), pour essayer.
 # Chaque archive contient le serveur autonome (.NET inclus, rien à installer), le client web déjà compilé (wwwroot),
-# les langues et le guide. Le Mac est construit sur un Mac : l'exécutable y reçoit la signature ad hoc qu'exige macOS.
+# les langues et le guide. Le Mac est construit sur un Mac : l'exécutable y reçoit la signature ad hoc qu'exige macOS
+# (Mac Intel de GitHub : les Mac Apple Silicon y sont souvent saturés ; il construit aussi la version Apple Silicon).
 name: Binaires
 
 on:
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release existante à compléter (ex. v0.45.32) ; vide = essai, archives gardées dans l'exécution"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -19,8 +27,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: macos-latest, rid: osx-arm64 }
-          - { os: macos-latest, rid: osx-x64 }
+          - { os: macos-15-intel, rid: osx-arm64 }
+          - { os: macos-15-intel, rid: osx-x64 }
           - { os: windows-latest, rid: win-x64 }
           - { os: ubuntu-latest, rid: linux-x64 }
           - { os: ubuntu-latest, rid: linux-arm64 }
@@ -68,13 +76,14 @@ jobs:
         run: tar -czf "${{ steps.nom.outputs.dossier }}.tar.gz" -C publication "${{ steps.nom.outputs.dossier }}"
 
       - name: Joindre à la release
-        if: github.event_name == 'release'
+        if: github.event_name == 'release' || inputs.tag != ''
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ github.event.release.tag_name }}" ${{ steps.nom.outputs.dossier }}.* --clobber --repo "${{ github.repository }}"
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: gh release upload "$TAG" ${{ steps.nom.outputs.dossier }}.* --clobber --repo "${{ github.repository }}"
 
       - name: Garder dans l'exécution (essai à la main)
-        if: github.event_name != 'release'
+        if: github.event_name != 'release' && inputs.tag == ''
         uses: actions/upload-artifact@v7
         with:
           name: ${{ steps.nom.outputs.dossier }}
