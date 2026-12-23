@@ -4,7 +4,13 @@ using Monde.Serveur.Hubs;
 using Monde.Simulation;
 using Monde.Simulation.Monde;
 
-var builder = WebApplication.CreateBuilder(args);
+// Version publiée (binaire d'une release GitHub) : wwwroot et appsettings.json sont à côté de l'exécutable, quel que soit le dossier
+// d'où on le lance (double-clic, raccourci). Avec dotnet run, wwwroot n'est pas copié dans bin : le dossier du projet reste la racine.
+var builder = WebApplication.CreateBuilder(new WebApplicationOptions
+{
+    Args = args,
+    ContentRootPath = Directory.Exists(Path.Combine(AppContext.BaseDirectory, "wwwroot")) ? AppContext.BaseDirectory : null,
+});
 
 // Serveur HTTP Kestrel intégré : l'adresse d'écoute vient de appsettings.json (section Kestrel).
 builder.Services.AddSignalR(options =>

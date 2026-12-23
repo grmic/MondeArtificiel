@@ -8,6 +8,26 @@ Version 0.45.32 (affichée dans « Configuration »), auteur : MicG. Ce qui a ch
 
 ![Un monde à l'an 108 : 5 198 humains répartis en communautés sur quatre îles, avec la fenêtre du temps et la courbe de démographie](docs/capture-an108.png)
 
+## Télécharger une version prête
+
+Chaque [release](https://github.com/grmic/MondeArtificiel/releases) propose une archive prête à lancer pour chaque système, sans rien installer (ni .NET, ni Node.js) :
+
+| Système | Archive |
+|---|---|
+| Mac Apple Silicon (M1 à M5) | `MondeArtificiel-<version>-osx-arm64.tar.gz` |
+| Mac Intel | `MondeArtificiel-<version>-osx-x64.tar.gz` |
+| Windows 10 / 11 | `MondeArtificiel-<version>-win-x64.zip` |
+| Linux (PC) | `MondeArtificiel-<version>-linux-x64.tar.gz` |
+| Linux ARM (Raspberry Pi 4/5…) | `MondeArtificiel-<version>-linux-arm64.tar.gz` |
+
+Décompresser l'archive, lancer `Monde.Serveur` (`Monde.Serveur.exe` sous Windows), puis ouvrir http://localhost:5080. Le monde est gardé au même endroit qu'avec `dotnet run` (voir plus bas) : changer de version ne le perd pas.
+
+- **Mac** : l'application n'est pas signée par Apple. Au premier lancement, macOS la bloque ; dans un Terminal, lever le blocage une fois pour toutes avec `xattr -dr com.apple.quarantine ~/Downloads/MondeArtificiel-*` (adapter le chemin), puis lancer `./Monde.Serveur` depuis le dossier.
+- **Windows** : SmartScreen peut afficher « Windows a protégé votre ordinateur » : cliquer **Informations complémentaires**, puis **Exécuter quand même**.
+- **Linux** : `tar -xzf MondeArtificiel-*.tar.gz`, puis `./Monde.Serveur` dans le dossier.
+
+Pour les mainteneurs : les archives sont construites par GitHub Actions (`.github/workflows/binaires.yml`) dès qu'une release est publiée, à partir de la version écrite dans `Directory.Build.props` et du client déjà compilé dans `wwwroot`. Le même travail se lance à la main (Actions > Binaires > Run workflow) pour essayer sans publier.
+
 ## Prérequis
 
 - SDK .NET 10

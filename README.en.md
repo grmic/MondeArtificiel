@@ -8,6 +8,26 @@ Version 0.45.32 (shown in "Configuration"), author: MicG. What changed in each v
 
 ![A world in year 108: 5,198 humans spread across communities on four islands, with the time window and the demographics curve](docs/capture-an108.png)
 
+## Download a ready-made version
+
+Each [release](https://github.com/grmic/MondeArtificiel/releases) offers a ready-to-run archive for each system, with nothing to install (no .NET, no Node.js):
+
+| System | Archive |
+|---|---|
+| Mac Apple Silicon (M1 to M5) | `MondeArtificiel-<version>-osx-arm64.tar.gz` |
+| Mac Intel | `MondeArtificiel-<version>-osx-x64.tar.gz` |
+| Windows 10 / 11 | `MondeArtificiel-<version>-win-x64.zip` |
+| Linux (PC) | `MondeArtificiel-<version>-linux-x64.tar.gz` |
+| Linux ARM (Raspberry Pi 4/5…) | `MondeArtificiel-<version>-linux-arm64.tar.gz` |
+
+Unpack the archive, run `Monde.Serveur` (`Monde.Serveur.exe` on Windows), then open http://localhost:5080. The world is kept in the same place as with `dotnet run` (see below): changing versions does not lose it.
+
+- **Mac**: the application is not signed by Apple. On first launch, macOS blocks it; in a Terminal, lift the block once and for all with `xattr -dr com.apple.quarantine ~/Downloads/MondeArtificiel-*` (adjust the path), then run `./Monde.Serveur` from the folder.
+- **Windows**: SmartScreen may show "Windows protected your PC": click **More info**, then **Run anyway**.
+- **Linux**: `tar -xzf MondeArtificiel-*.tar.gz`, then `./Monde.Serveur` in the folder.
+
+For maintainers: the archives are built by GitHub Actions (`.github/workflows/binaires.yml`) as soon as a release is published, from the version written in `Directory.Build.props` and the client already compiled in `wwwroot`. The same job can be run by hand (Actions > Binaires > Run workflow) to try it without publishing.
+
 ## Prerequisites
 
 - .NET 10 SDK
